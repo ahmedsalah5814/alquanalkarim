@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الموقع الشخصي لمعلم القرآن الكريم وتعليم التجويد وتحسين التلاوة والحفظ.">
+    <meta name="keywords" content="معلم قرآن, تعليم القرآن, تجويد, تحفيظ القرآن, تلاوة, قرآن كريم">
+    <title>معلم القرآن الكريم | تعلم القرآن والتجويد</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Integrated Stylesheet -->
+    <style>
+        :root {
+            --primary-color: #0b4632;
+            --primary-dark: #06281c;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f3e5ab;
+            --text-dark: #222222;
+            --text-light: #666666;
+            --bg-light: #f8faf9;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Logo image styling */
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-text strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav a {
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            background-color: #c29f31;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-dark);
+        }
+
+        .btn-dark {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-dark:hover {
+            background: var(--primary-dark);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Hero section with Animated Slideshow Background */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 6s ease;
+            transform: scale(1);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(6, 40, 28, 0.9) 0%, rgba(11, 70, 50, 0.75) 100%);
+            z-index: -1;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 30px;
+            color: var(--accent-gold-light);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-large {
+            padding: 14px 28px;
+            font-size: 1.05rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 25px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            font-family: 'Amiri', serif;
+        }
+
+        .stat span {
+            font-size: 0.85rem;
+            color: #cccccc;
+        }
+
+        .hero-quran {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .quran-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212,175,55,0.3) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            border-radius: 50%;
+            animation: pulse 4s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .quran-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px 30px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .quran-decoration {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin: 10px 0;
+        }
+
+        .surah-label {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .quran-card h2 {
+            font-size: 2.2rem;
+            font-family: 'Amiri', serif;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .quran-card p {
+            color: #d0d0d0;
+            font-size: 0.95rem;
+        }
+
+        .ayah-number {
+            margin-top: 20px;
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+        }
+
+        /* Sections General */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px;
+        }
+
+        .section-heading span {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: 2.3rem;
+            color: var(--primary-color);
+            font-family: 'Amiri', serif;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .section-heading.light span,
+        .section-heading.light h2,
+        .section-heading.light p {
+            color: var(--white);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+        }
+
+        .service-card:hover, .service-card.featured {
+            border-top-color: var(--accent-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(11, 70, 50, 0.08);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary-color);
+            color: var(--accent-gold);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card a {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .image-frame {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 450px;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .experience-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent-gold);
+            text-align: center;
+        }
+
+        .experience-card strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            font-family: 'Amiri', serif;
+        }
+
+        .experience-card span {
+            font-size: 0.85rem;
+        }
+
+        .section-label {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-family: 'Amiri', serif;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .about-content h2 span {
+            color: var(--accent-gold);
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0 35px;
+        }
+
+        .about-features div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .about-features i {
+            color: var(--accent-gold);
+        }
+
+        /* Courses */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .course-image {
+            position: relative;
+            height: 220px;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-image span {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .course-body {
+            padding: 25px;
+        }
+
+        .course-body small {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .course-body h3 {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-family: 'Amiri', serif;
+        }
+
+        .course-body p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .course-body a {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .course-body a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Why me section */
+        .why {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .why-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 60px 40px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .why-item div {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .why-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-family: 'Amiri', serif;
+        }
+
+        .why-item p {
+            color: #d0d0d0;
+            font-size: 0.9rem;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #eaeaea;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .review-card p {
+            color: var(--text-dark);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            font-family: 'Amiri', serif;
+        }
+
+        .review-author strong {
+            display: block;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .review-author span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* CTA */
+        .cta {
+            padding: 0 0 90px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border-radius: 24px;
+            padding: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            color: var(--white);
+            box-shadow: 0 20px 40px rgba(11, 70, 50, 0.2);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .cta-box span {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .cta-box h2 {
+            font-size: 2.2rem;
+            font-family: 'Amiri', serif;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            color: #d0d0d0;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding-top: 70px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-about p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            margin-top: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.15rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #b0b0b0;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-gold);
+            padding-right: 5px;
+        }
+
+        .footer-column a i {
+            margin-left: 8px;
+            color: var(--accent-gold);
+        }
+
+        .social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+            margin-bottom: 0;
+        }
+
+        .social a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 25px 0;
+            color: #999999;
+            font-size: 0.9rem;
+        }
+
+        /* Music Player Floating Widget */
+        .music-widget {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(6, 40, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--accent-gold);
+            color: var(--white);
+            padding: 12px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .music-widget:hover {
+            transform: scale(1.03);
+        }
+
+        .music-btn {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .music-btn:hover {
+            background: var(--white);
+        }
+
+        .music-info {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .music-info span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-container, .about-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                height: auto;
+                padding: 120px 0 80px;
+            }
+            .hero-quran {
+                display: none;
+            }
+            .nav {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transition: var(--transition);
+                text-align: center;
+            }
+            .nav.active {
+                right: 0;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .cta-box {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <!-- Logo with Custom Image/Logo -->
+            <a href="#home" class="logo">
+                <img src="1.png"شعار معلم القرآن" class="logo-img">
+                <div class="logo-text">
+                    <strong>أستاذ رمضان معلم القرآن</strong>
+                    <span>تعلم • أتقن • ارتقِ</span>
+                </div>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav" id="nav">
+                <a href="#home" class="active">الرئيسية</a>
+                <a href="#about">عن المعلم</a>
+                <a href="#services">الخدمات</a>
+                <a href="#courses">الدورات</a>
+                <a href="#reviews">آراء الطلاب</a>
+                <a href="#contact">تواصل معي</a>
+            </nav>
+
+            <!-- Header Button -> Redirects to Direct WhatsApp -->
+            <div class="nav-actions">
+                <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20أرغب%20في%20حجز%20درس%20قرآن%20كريم" target="_blank" class="btn btn-gold">
+                    <i class="fa-brands fa-whatsapp"></i> احجز الآن
+                </a>
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================
+         HERO WITH SLIDESHOW BG
+    ========================== -->
+    <main>
+        <section class="hero" id="home">
+            <!-- Animated Slideshow Background Images -->
+            <div class="hero-slideshow">
+                <div class="hero-slide active" style="background-image: url('1.png')"></div>
+                <div class="hero-slide" style="background-image: url('4.png')"></div>
+                <div class="hero-slide" style="background-image: url('5.png')"></div>
+            </div>
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>✦</span>
+                        <span>أهلاً بك في رحلتك مع القرآن</span>
+                    </div>
+
+                    <h1>
+                        تعلم القرآن الكريم
+                        <span>بإتقان وطمأنينة</span>
+                    </h1>
+
+                    <p>
+                        تعليم القرآن الكريم والتجويد بطريقة مبسطة وميسرة، مع متابعة شخصية تساعدك على تحسين التلاوة والحفظ وبناء علاقة أقرب مع كتاب الله.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20أرغب%20في%20حجز%20درس%20مجاني" target="_blank" class="btn btn-gold btn-large">
+                            <i class="fa-brands fa-whatsapp"></i> احجز درسًا مجانيًا
+                        </a>
+                        <a href="#services" class="btn btn-outline btn-large">
+                            اكتشف خدماتي
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <strong>+20</strong>
+                            <span>سنوات خبرة</span>
+                        </div>
+                        <div class="stat">
+                            <strong>+500</strong>
+                            <span>طالب</span>
+                        </div>
+                        <div class="stat">
+                            <strong>+1000</strong>
+                            <span>درس تعليمي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quran Card -->
+                <div class="hero-quran">
+                    <div class="quran-glow"></div>
+                    <div class="quran-card">
+                        <div class="quran-decoration top">۞</div>
+                        <div class="quran-content">
+                            <span class="surah-label">سورة المزمل</span>
+                            <h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2>
+                            <p>صدق الله العظيم</p>
+                            <div class="ayah-number">٤</div>
+                        </div>
+                        <div class="quran-decoration bottom">۞</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             SERVICES
+        ========================== -->
+        <section class="services section" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <span>✦ خدماتي التعليمية ✦</span>
+                    <h2>ماذا أقدم لك؟</h2>
+                    <p>برامج تعليمية مصممة لمساعدتك على تعلم القرآن وتحسين تلاوتك خطوة بخطوة.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-book-quran"></i>
+                        </div>
+                        <h3>تحفيظ القرآن الكريم</h3>
+                        <p>برنامج تدريجي لحفظ كتاب الله مع المراجعة والمتابعة المستمرة.</p>
+                        <a href="https://wa.me/201000000000?text=استفسار%20عن%20برنامج%20تحفيظ%20القرآن" target="_blank">
+                            احجز الآن عبر الواتس <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card featured">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-star-and-crescent"></i>
+                        </div>
+                        <h3>تعليم التجويد</h3>
+                        <p>تعلم أحكام التجويد ومخارج الحروف بطريقة عملية واضحة ومبسطة.</p>
+                        <a href="https://wa.me/201000000000?text=استفسار%20عن%20برنامج%20تعليم%20التجويد" target="_blank">
+                            احجز الآن عبر الواتس <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                        </div>
+                        <h3>تصحيح التلاوة</h3>
+                        <p>متابعة مباشرة لتصحيح الأخطاء وتحسين النطق ومخارج الحروف.</p>
+                        <a href="https://wa.me/201000000000?text=استفسار%20عن%20برنامج%20تصحيح%20التلاوة" target="_blank">
+                            احجز الآن عبر الواتس <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-child-reaching"></i>
+                        </div>
+                        <h3>متابعة الأطفال</h3>
+                        <p>برنامج مبسط للأطفال يساعدهم على حب القرآن والاستمرار في التعلم.</p>
+                        <a href="https://wa.me/201000000000?text=استفسار%20عن%20متابعة%20الأطفال" target="_blank">
+                            احجز الآن عبر الواتس <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             ABOUT
+        ========================== -->
+        <section class="about section" id="about">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <div class="image-frame">
+                        <img src="4.png" alt="معلم القرآن الكريم">
+                    </div>
+                    <div class="experience-card">
+                        <strong>+20</strong>
+                        <span>سنوات من التعليم</span>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <span class="section-label">✦ من أنا؟</span>
+                    <h2>رحلتي مع القرآن بدأت من <span>الحب والشغف</span></h2>
+                    <p>أؤمن أن تعليم القرآن الكريم ليس مجرد حفظ للآيات، وإنما رحلة إيمانية وتربوية تساعد الإنسان على بناء علاقة قوية مع كتاب الله.</p>
+                    <p>لذلك أحرص على تقديم الدروس بطريقة واضحة وميسرة تناسب مستوى كل طالب، مع المتابعة المستمرة والتشجيع.</p>
+
+                    <div class="about-features">
+                        <div><i class="fa-solid fa-circle-check"></i> تعليم فردي يناسب مستواك</div>
+                        <div><i class="fa-solid fa-circle-check"></i> متابعة مستمرة للتقدم</div>
+                        <div><i class="fa-solid fa-circle-check"></i> شرح مبسط لأحكام التجويد</div>
+                        <div><i class="fa-solid fa-circle-check"></i> مرونة في مواعيد الدروس</div>
+                    </div>
+
+                    <a href="https://wa.me/201000000000?text=أرغب%20في%20معرفة%20المزيد%20عنك" target="_blank" class="btn btn-dark">
+                        تواصل معي عبر الواتس
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             COURSES
+        ========================== -->
+        <section class="courses section" id="courses">
+            <div class="container">
+                <div class="section-heading">
+                    <span>✦ برامج تعليمية</span>
+                    <h2>الدورات المتاحة</h2>
+                    <p>اختر البرنامج المناسب لك وابدأ رحلتك التعليمية.</p>
+                </div>
+
+                <div class="courses-grid">
+                    <article class="course-card">
+                        <div class="course-image">
+                            <img src="7.png" alt="دورة القرآن الكريم">
+                            <span>للمبتدئين</span>
+                        </div>
+                        <div class="course-body">
+                            <small>القرآن الكريم</small>
+                            <h3>أساسيات قراءة القرآن الكريم</h3>
+                            <p>تعلم القراءة الصحيحة من البداية.</p>
+                            <a href="https://wa.me/201000000000?text=حجز%20دورة%20أساسيات%20القراءة" target="_blank">
+                                احجز الآن <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-image">
+                            <img src="10.png" alt="تعليم التجويد">
+                            <span>الأكثر طلبًا</span>
+                        </div>
+                        <div class="course-body">
+                            <small>التجويد</small>
+                            <h3>دورة أحكام التجويد</h3>
+                            <p>تعلم أهم قواعد التجويد بطريقة عملية.</p>
+                            <a href="https://wa.me/201000000000?text=حجز%20دورة%20أحكام%20التجويد" target="_blank">
+                                احجز الآن <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="course-card">
+                        <div class="course-image">
+                            <img src="12.png" alt="تحسين التلاوة">
+                            <span>متقدم</span>
+                        </div>
+                        <div class="course-body">
+                            <small>التلاوة</small>
+                            <h3>برنامج تحسين التلاوة</h3>
+                            <p>ارتقِ بتلاوتك وصحح أخطاءك خطوة بخطوة.</p>
+                            <a href="https://wa.me/201000000000?text=حجز%20برنامج%20تحسين%20التلاوة" target="_blank">
+                                احجز الآن <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             WHY ME
+        ========================== -->
+        <section class="why section">
+            <div class="container">
+                <div class="why-box">
+                    <div class="section-heading light">
+                        <span>✦ لماذا تتعلم معي؟</span>
+                        <h2>تعليم القرآن بطريقة <span>قريبة وميسرة</span></h2>
+                    </div>
+
+                    <div class="why-grid">
+                        <div class="why-item">
+                            <div><i class="fa-solid fa-user-graduate"></i></div>
+                            <h3>متابعة شخصية</h3>
+                            <p>متابعة تقدمك ومعرفة نقاط القوة والجوانب التي تحتاج إلى تحسين.</p>
+                        </div>
+                        <div class="why-item">
+                            <div><i class="fa-solid fa-clock"></i></div>
+                            <h3>مواعيد مرنة</h3>
+                            <p>اختر الموعد الذي يناسب جدولك وحياتك اليومية.</p>
+                        </div>
+                        <div class="why-item">
+                            <div><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3>شرح مبسط</h3>
+                            <p>نشرح المعلومة بطريقة واضحة بعيدًا عن التعقيد.</p>
+                        </div>
+                        <div class="why-item">
+                            <div><i class="fa-solid fa-heart"></i></div>
+                            <h3>بيئة محفزة</h3>
+                            <p>تشجيع مستمر يساعدك على الاستمرار وعدم الانقطاع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             REVIEWS
+        ========================== -->
+        <section class="reviews section" id="reviews">
+            <div class="container">
+                <div class="section-heading">
+                    <span>✦ آراء الطلاب</span>
+                    <h2>تجارب من تعلموا معي</h2>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review-card">
+                        <div class="course-image">
+                            <img src="14.png" alt="تعليم التجويد">
+                            
+                        </div>
+                        <div class="stars">★★★★★</div>
+                        <p>"أسلوب الشرح ممتاز جدًا، وأصبحت أقرأ القرآن بثقة أكبر بعد فترة قصيرة."</p>
+                        <div class="review-author">
+                            <div class="avatar">أ</div>
+                            <div>
+                                <strong>أحمد محمد</strong>
+                                <span>طالب</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="course-image">
+                            <img src="15.png" alt="تعليم التجويد">
+                            
+                        </div>
+                        <div class="stars">★★★★★</div>
+                        <p>"أكثر شيء أعجبني هو المتابعة والتشجيع، وطريقة شرح أحكام التجويد."</p>
+                        <div class="review-author">
+                            <div class="avatar">م</div>
+                            <div>
+                                <strong>محمد علي</strong>
+                                <span>طالب</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="course-image">
+                            <img src="16.png" alt="تعليم التجويد">
+                            
+                        </div>
+                        <div class="stars">★★★★★</div>
+                        <p>"برنامج مناسب جدًا للأطفال، ابني أصبح أكثر حبًا للقرآن والتعلم."</p>
+                        <div class="review-author">
+                            <div class="avatar">س</div>
+                            <div>
+                                <strong>سارة أحمد</strong>
+                                <span>ولي أمر</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+             CTA
+        ========================== -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box">
+                    <div>
+                        <span>✦ ابدأ الآن</span>
+                        <h2>ابدأ رحلتك مع القرآن اليوم</h2>
+                        <p>احجز جلستك الأولى وتعرف على الطريقة المناسبة لك في التعلم.</p>
+                    </div>
+                    <a href="https://wa.me/201000000000?text=السلام%20عليكم،%20أرغب%20في%20حجز%20درس%20الآن" target="_blank" class="btn btn-gold btn-large">
+                        <i class="fa-brands fa-whatsapp"></i> احجز درسًا الآن
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <div class="logo">
+                    <img src="https://placehold.co/100x100/0b4632/d4af37?text=Q" alt="شعار معلم القرآن" class="logo-img">
+                    <div class="logo-text">
+                        <strong>معلم القرآن</strong>
+                        <span>تعلم • أتقن • ارتقِ</span>
+                    </div>
+                </div>
+                <p>موقع شخصي لمعلم القرآن الكريم وتعليم التجويد وتحسين التلاوة والحفظ.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <a href="#home">الرئيسية</a>
+                <a href="#about">عن المعلم</a>
+                <a href="#services">الخدمات</a>
+                <a href="#courses">الدورات</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>الخدمات</h3>
+                <a href="#services">تحفيظ القرآن</a>
+                <a href="#services">تعليم التجويد</a>
+                <a href="#services">تصحيح التلاوة</a>
+                <a href="#services">تعليم الأطفال</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>تواصل معي</h3>
+                <a href="https://wa.me/201000000000" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> +20 100 000 0000
+                </a>
+                <a href="rm6969746@gmail.com">
+                    <i class="fa-solid fa-envelope"></i> example@email.com
+                </a>
+                <!-- Requested Social Media Links: Facebook, WhatsApp, Instagram ONLY -->
+                <div class="social">
+                    <a href="https://facebook.com" target="_blank" title="فيسبوك">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/201000000000" target="_blank" title="واتساب">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" title="انستجرام">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                © <span id="year"></span> معلم القرآن الكريم — جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================
+         BACKGROUND MUSIC PLAYER WIDGET
+    ========================== -->
+    <div class="music-widget" id="musicWidget">
+        <button class="music-btn" id="musicToggleBtn" title="تشغيل / إيقاف التلاوة الهادئة">
+            <i class="fa-solid fa-play" id="musicIcon"></i>
+        </button>
+        <div class="music-info">
+            تلاوة هادئة في الخلفية
+            <span id="musicStatus">متوقف</span>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element using public peaceful background ambient track / tone -->
+    <audio id="bgAudio" loop autoplay>
+        <source src="قران.wav" type="audio/ogg">
+        متصفحك لا يدعم تشغيل الصوت
+    </audio>
+
+    <!-- JavaScript -->
+    <script>
+        // Set dynamic current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const nav = document.getElementById('nav');
+
+        if(menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                nav.classList.toggle('active');
+            });
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+
+        // Hero Section Slideshow Logic
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            if(slides.length > 0) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+        }
+
+        if(slides.length > 0) {
+            setInterval(nextSlide, 5000); // Change image every 5 seconds
+        }
+
+        // Music Player Controls
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const bgAudio = document.getElementById('bgAudio');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicStatus = document.getElementById('musicStatus');
+        let isPlaying = false;
+
+        musicToggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgAudio.pause();
+                musicIcon.className = "fa-solid fa-play";
+                musicStatus.textContent = "متوقف";
+                isPlaying = false;
+            } else {
+                bgAudio.play().then(() => {
+                    musicIcon.className = "fa-solid fa-pause";
+                    musicStatus.textContent = "قيد التشغيل...";
+                    isPlaying = true;
+                }).catch(e => {
+                    console.log("Audio playback restricted by browser or loading error.");
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
